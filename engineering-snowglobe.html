@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Merry Christmas, SM Engineering Team</title>
-<meta name="claude:search" content="An animated Christmas and New Year greeting card with falling snow: burgundy envelope with a silver seal under a midnight-blue sky; the card shows a snow globe. Pressing the wax seal cracks it in a burst of gold, the envelope opens and the card slides out with a thank-you message. Also called an e-card, holiday card or season's greetings.">
+<meta name="claude:search" content="An animated Christmas and New Year greeting card with falling snow: burgundy envelope with a silver seal under a warm twilight sky; the card shows a snow globe. Pressing the wax seal cracks it in a burst of gold, the envelope opens and the card slides out with a thank-you message. Also called an e-card, holiday card or season's greetings.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Great+Vibes&display=swap">
 <style>
 :root{color-scheme:dark;--red:#1f3f7a;--gold:#dcb872;--ink:#1a2742;
@@ -13,7 +13,7 @@
   --ew:min(84vw,480px);--eh:calc(var(--ew)*.655)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#122a50;color:#fff;font:500 19px/1.42 var(--serif);overflow-x:clip}
+body{margin:0;background:#38315c;color:#fff;font:500 19px/1.42 var(--serif);overflow-x:clip}
 #scene,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #front{z-index:9}
 main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;overflow:clip}
@@ -81,15 +81,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <body>
 <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1733"/><stop offset=".8" stop-color="#5b7fb0"/></linearGradient>
-    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset="1" stop-color="#c1cee1"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2b57"/><stop offset=".8" stop-color="#dc9f97"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfafa"/><stop offset="1" stop-color="#f2dbd7"/></linearGradient>
   </defs>
   <rect width="1600" height="900" fill="url(#sky)"/>
   <g id="stars"></g>
   <circle cx="1130" cy="150" r="104" fill="#fff" opacity=".07"/><circle cx="1130" cy="150" r="62" fill="#fbf6e6"/>
-  <path d="M0 640Q260 520 560 610T1120 580T1600 620V900H0Z" fill="#7c99c0"/>
+  <path d="M0 640Q260 520 560 610T1120 580T1600 620V900H0Z" fill="#e3b2ac"/>
   <g id="far"></g>
-  <path d="M0 720Q340 640 760 715T1600 680V900H0Z" fill="#b2c3da"/>
+  <path d="M0 720Q340 640 760 715T1600 680V900H0Z" fill="#efd2ce"/>
   <g id="mid"></g>
   <path d="M0 810Q420 730 880 805T1600 770V900H0Z" fill="url(#hill)"/>
   <g id="near"></g>
@@ -188,9 +188,9 @@ function tree(x,base,h,col,shade,o={}){
 }
 const row=(list,c,d,snow)=>list.map(([x,b,h])=>tree(x,b,h,c,d,{snow})).join('');
 $('stars').innerHTML=Array.from({length:70},()=>`<circle cx="${R(0,1600)}" cy="${R(0,420)}" r="${R(.8,2)}" fill="#fff" opacity="${R(.3,.9)}"/>`).join('');
-$('far').innerHTML=row(Array.from({length:27},(_,i)=>[i*62+R(-14,14),R(625,665),R(90,170)]),'#4f71a1','#476795');
-$('mid').innerHTML=row([[40,745,300],[190,735,210],[330,720,260],[470,712,170],[610,722,150],[960,735,160],[1110,725,190],[1260,712,270],[1400,712,210],[1545,715,320]],'#26416a','#1b355c','#c1cee1');
-$('near').innerHTML=row([[-10,880,470],[150,862,290],[1460,830,330],[1610,850,520]],'#122a50','#0e2240','#f7f9fb');
+$('far').innerHTML=row(Array.from({length:27},(_,i)=>[i*62+R(-14,14),R(625,665),R(90,170)]),'#c28d8e','#ae8086');
+$('mid').innerHTML=row([[40,745,300],[190,735,210],[330,720,260],[470,712,170],[610,722,150],[960,735,160],[1110,725,190],[1260,712,270],[1400,712,210],[1545,715,320]],'#644f6c','#4d3f64','#f2dbd7');
+$('near').innerHTML=row([[-10,880,470],[150,862,290],[1460,830,330],[1610,850,520]],'#38315c','#2d274a','#fdfafa');
 function flecks(n){$('flecks').innerHTML=Array.from({length:n},()=>`<circle cx="${R(-160,600)}" cy="${R(-40,430)}" r="${R(1,3.2)}" fill="#fff" opacity="${R(.45,.95)}"/>`).join('')}
 function bow(x,y,s,c,d,tails){return `<g transform="translate(${x} ${y}) scale(${s})">${tails?`<path d="M-4 4Q-14 40 -34 66L-20 66L-14 76Q4 44 6 6Z" fill="${c}"/><path d="M4 4Q14 40 34 66L20 66L14 76Q-4 44 -6 6Z" fill="${d}"/>`:''}<path d="M0 0C-16 -30 -52 -34 -50 -8C-49 18 -18 14 0 0Z" fill="${c}"/><path d="M0 0C16 -30 52 -34 50 -8C49 18 18 14 0 0Z" fill="${c}"/><path d="M0 0C-14 -14 -36 -18 -38 -7C-38 5 -16 6 0 0ZM0 0C14 -14 36 -18 38 -7C38 5 16 6 0 0Z" fill="${d}"/><rect x="-8" y="-10" width="16" height="18" rx="5" fill="${c}"/></g>`}
 function wreath(cx,cy,r,lit){const g=['#1c5a4c','#2b7a5f','#144639','#3d8f70'],k=r/142;let s='';
